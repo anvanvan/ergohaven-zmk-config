@@ -15,3 +15,12 @@ status: open
 - Fix site: no ZMK fork; the config repo becomes a Zephyr module (zephyr/module.yml → ZMK_EXTRA_MODULES in the ergohaven workflow). Listener on zmk_endpoint_changed sends the already-cleared mouse report to the transport just left. Cause site stays in ZMK (zmk_endpoints_clear_current); upstream one-line fix = send the mouse report there.
 - Keymap: velvet_v3_ui.keymap adj layer &out OUT_TOG → &out OUT_BLE.
 - Repro: needs hands on the board (hold mouse button, switch endpoint). Not drivable from here.
+
+## Proofs
+
+- CI run 46832352495 on d31ab8f: all targets green. velvet_v3_ui_right log: `Building C object modules/ergohaven-zmk-config/.../src/endpoint_mouse_release.c.obj`, Kconfig ZMK_POINTING=y, ZMK_SPLIT_ROLE_CENTRAL=y. Left half (peripheral) does not build the module, by design.
+- Hardware repro before/after: open, needs the user (flash, hold mouse button, switch endpoint).
+
+## Landing
+
+- Blocked: project is no pr-gate project (no .claude/cycle.toml); hook refuses a direct push to main. Branch cycle/2026-12-02-maustaste-endpoint pushed to origin. Local main d70fea3 was 3 commits ahead of origin/main before this cycle.
