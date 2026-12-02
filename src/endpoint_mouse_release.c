@@ -13,7 +13,6 @@
  */
 
 #include <zephyr/kernel.h>
-#include <zephyr/logging/log.h>
 
 #include <zmk/event_manager.h>
 #include <zmk/events/endpoint_changed.h>
@@ -21,30 +20,19 @@
 #include <zmk/hog.h>
 #include <zmk/usb_hid.h>
 
-LOG_MODULE_REGISTER(endpoint_mouse_release, CONFIG_ZMK_LOG_LEVEL);
-
 static int release_on_old_transport(const zmk_event_t *eh) {
-    const struct zmk_endpoint_changed *ev = as_zmk_endpoint_changed(eh);
-    if (ev == NULL) {
-        return ZMK_EV_EVENT_BUBBLE;
-    }
-
-    int err = 0;
-    switch (ev->endpoint.transport) {
+    // Best effort: a send to a transport that is gone fails harmlessly.
+    switch (as_zmk_endpoint_changed(eh)->endpoint.transport) {
     case ZMK_TRANSPORT_BLE:
 #if IS_ENABLED(CONFIG_ZMK_USB)
-        err = zmk_usb_hid_send_mouse_report();
+        zmk_usb_hid_send_mouse_report();
 #endif
         break;
     case ZMK_TRANSPORT_USB:
 #if IS_ENABLED(CONFIG_ZMK_BLE)
-        err = zmk_hog_send_mouse_report(&zmk_hid_get_mouse_report()->body);
+        zmk_hog_send_mouse_report(&zmk_hid_get_mouse_report()->body);
 #endif
         break;
-    }
-
-    if (err) {
-        LOG_DBG("Mouse release on old transport not sent: %d", err);
     }
     return ZMK_EV_EVENT_BUBBLE;
 }
