@@ -18,6 +18,7 @@ status: open
 
 - CI run 46832352495 on d31ab8f: all targets green. velvet_v3_ui_right log: `Building C object modules/ergohaven-zmk-config/.../src/endpoint_mouse_release.c.obj`, Kconfig ZMK_POINTING=y, ZMK_SPLIT_ROLE_CENTRAL=y. Left half (peripheral) does not build the module, by design.
 - /simplify: dead NULL check + unused log dropped, file compiled into app target (2f19a2c). CI run 46835019292 green, log: `Building C object CMakeFiles/app.dir/.../src/endpoint_mouse_release.c.obj`. Skipped: keymap revert (user asked for OUT_BLE), CMake guard move (#if needed: symbols undefined when transport off), last-transport state (rare events).
+- securitybot ddfdb94: lint-slop in .qlty/qlty.toml (from unpushed 74480b6, template ~/.claude lib/ruby/qlty_baseline/baseline.json) spliced ${target} into sh -c → file name p$(touch SECBOT_PWNED).sh ran touch. Fix: "$@" + `sh ${target}`. Rerun before: injected (exit 1); after: clean. Positive control after: `# ... existing code` in .py/.rb/.sh still reported. Template fix handed to claude-config session.
 - Hardware repro before/after: open, needs the user (flash, hold mouse button, switch endpoint).
 
 ## Landing
