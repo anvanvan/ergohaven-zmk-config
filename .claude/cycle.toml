@@ -1,0 +1,29 @@
+# cycle.toml — Soll-Stand für ergohaven-zmk-config (ZMK-Config; kein lokaler Test- oder Build-Lauf, Build nur in GitHub Actions).
+
+[project]
+vcs = "git"                                    # ← bin/cycle-vcs.rb (vcs: git, source: detected)
+customer = false                               # ← origin git@github.com:anvanvan/ergohaven-zmk-config.git, viewerPermission ADMIN; CLAUDE.md read, no customer; grep -n -i -e kunde -e customer -e client -e auftraggeber -e mandant -e sign-off -e freigabe CLAUDE.md (0 hits)
+
+[land]
+merge-base = "main"                            # ← git symbolic-ref refs/remotes/origin/HEAD (origin/main)
+
+[worktree]
+setup = []                                     # ← git ls-files (nur config/*, bin/deploy, build.yaml, docs; kein Generator, kein lokaler Build)
+copy = []                                      # ← .gitignore:3 ("/firmware/") — einzige ungetrackte Datei, von bin/deploy regeneriert
+protected-branches = ["main"]                  # ← land.merge-base; keine Release-Branches in git branch -a
+
+[test]
+full = "none"                                  # ← Nutzer 2026-12-02 (Gate ohne Testlauf; CI-Build nach Push, .github/workflows/build.yml:5)
+affected = "none"                              # ← Nutzer 2026-12-02 (Gate ohne Testlauf; kein Runner mit Dateiliste)
+
+[gate]
+test = "full"                                  # ← [test] full + Nutzer 2026-12-02
+
+[commit]
+trailers = ["Co-Authored-By"]                  # ← Nutzer 2026-12-02 (11 von 20 mit Co-Authored-By)
+
+[hooks]
+secret-scan = "betterleaks"                    # ← git config --global hook.secret-scan.event (pre-push) + command -v betterleaks
+
+[scripts]
+language = "ruby"                              # ← Vorgabe ruby; kein Gegenbeleg (kein Manifest, CI ruft nur den Upstream-Workflow, upstream ergohaven/ergohaven-zmk-config hat kein bin/ oder scripts/)
