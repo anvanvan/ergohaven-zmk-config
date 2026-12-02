@@ -100,7 +100,7 @@ drivers = ["lint-slop"]
 mode = "comment"
 
 [plugins.definitions.ripgrep.drivers.lint-slop]
-script = '''sh -c 'for f in "$@"; do case "$f" in test/*|*/test/*|tests/*|*/tests/*|spec/*|*/spec/*|specs/*|*/specs/*|__tests__/*|*/__tests__/*|__mocks__/*|*/__mocks__/*|fixtures/*|*/fixtures/*|fixture/*|*/fixture/*|mocks/*|*/mocks/*|*.test.*|*.spec.*|*_test.*|*_spec.*|test_*|*/test_*|spec_*|*/spec_*|.claude/cycles/*|*/.claude/cycles/*|_archive/*|*/_archive/*) continue;; esac; rg -f .qlty/configs/slop-patterns.txt "$f" --json; done; exit 0' sh ${target}'''
+script = '''sh -c 'for f in "$@"; do case "$f" in test/*|*/test/*|tests/*|*/tests/*|spec/*|*/spec/*|specs/*|*/specs/*|__tests__/*|*/__tests__/*|__mocks__/*|*/__mocks__/*|fixtures/*|*/fixtures/*|fixture/*|*/fixture/*|mocks/*|*/mocks/*|*.test.*|*.spec.*|*_test.*|*_spec.*|test_*|*/test_*|spec_*|*/spec_*|.claude/cycles/*|*/.claude/cycles/*|_archive/*|*/_archive/*) continue;; esac; rg -f .qlty/configs/slop-patterns.txt --json -- "$f"; done; exit 0' sh ${target}'''
 output = "stdout"
 output_format = "ripgrep"
 output_missing = "parse"
