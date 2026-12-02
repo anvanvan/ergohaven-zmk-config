@@ -1,0 +1,3 @@
+name: ergohaven-zmk-config
+build:
+  cmake: .
