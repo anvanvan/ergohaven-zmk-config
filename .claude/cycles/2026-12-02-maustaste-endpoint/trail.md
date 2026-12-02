@@ -5,8 +5,6 @@ status: open
 
 ## Ziel
 
-## Ziel
-
 "bitte starte eine neue Session im ZMK Ergohaven Projekt, um zu schauen, ob der Fehler upstream behoben ist und/oder ob wir das dort fixen können.mappe dort auch die Taste zu BLE."
 
 ## Route
@@ -23,4 +21,4 @@ status: open
 
 ## Landing
 
-- Blocked: project is no pr-gate project (no .claude/cycle.toml); hook refuses a direct push to main. Branch cycle/2026-12-02-maustaste-endpoint pushed to origin. Local main d70fea3 was 3 commits ahead of origin/main before this cycle.
+- First try blocked: project was no pr-gate project; hook refused a direct push to main. #611 ran /setup-cycle (gate project ergohaven-zmk-config), then pr-gate land. Branch cycle/2026-12-02-maustaste-endpoint pushed to origin. Local main d70fea3 was 3 commits ahead of origin/main before this cycle.
