@@ -17,6 +17,7 @@ status: open
 ## Proofs
 
 - CI run 46832352495 on d31ab8f: all targets green. velvet_v3_ui_right log: `Building C object modules/ergohaven-zmk-config/.../src/endpoint_mouse_release.c.obj`, Kconfig ZMK_POINTING=y, ZMK_SPLIT_ROLE_CENTRAL=y. Left half (peripheral) does not build the module, by design.
+- /simplify: dead NULL check + unused log dropped, file compiled into app target (2f19a2c). CI run 46835019292 green, log: `Building C object CMakeFiles/app.dir/.../src/endpoint_mouse_release.c.obj`. Skipped: keymap revert (user asked for OUT_BLE), CMake guard move (#if needed: symbols undefined when transport off), last-transport state (rare events).
 - Hardware repro before/after: open, needs the user (flash, hold mouse button, switch endpoint).
 
 ## Landing
