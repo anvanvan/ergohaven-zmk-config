@@ -20,5 +20,7 @@ status: open
 - Secret-Scan git-Beweis (`verify/secret-scan-proof.txt`): clean-fixture angekommen, leak-fixture `secret-scan: BLOCKED — 1 finding(s)`, `ls-remote` nur clean-fixture; `proof git: stamped (sha256-75a5047004fbd58f, betterleaks 1.9.0, 2026-12-02T07:43:08Z)`.
 - qlty: `qlty-baseline derive --apply` = Stempel v1-fa8abb9c → v1-dbd2e2c3 + semgrep `extra_packages`, 0 Plugin-Änderungen; `check` 0 Findings.
 
+- review-instructions: 14 Karten, Nutzerexport 14/14 angenommen (2 weg, 2 gekürzt, 10 bleiben) + Pass 2 (cycle.toml-Verweis, Deploy-Zeile). CLAUDE.md 26 → 30 Zeilen, 2.201 → 2.054 B.
+
 ## Offen
 - Verify-Skill fehlt: `/create-verification-skill` in eigener Session.
